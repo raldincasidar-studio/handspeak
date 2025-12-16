@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handspeak - AI Sign Language Translation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <span style="font-size: 1.8rem;">👋</span> <span class="gradient-text">Handspeak</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#team">Team</a>
+                <a href="login.html" class="btn btn-outline" style="padding: 10px 24px;">Login</a>
+                <a href="signup.html" class="btn btn-primary" style="padding: 10px 24px;">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-glow"></div>
+        <div class="container hero-content">
+            <span class="status-badge status-active" style="margin-bottom: 20px;">v2.0 Now Available</span>
+            <h1>
+                Bridge the Gap with <br>
+                <span class="gradient-text">Real-Time AI Vision</span>
+            </h1>
+            <p>
+                Translate American Sign Language (ASL) instantly using just your webcam. 
+                Communicate effortlessly and learn signs faster with our intelligent feedback system.
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="signup.html" class="btn btn-primary">Try Handspeak Free</a>
+                <!-- <a href="#how-it-works" class="btn btn-outline">Watch Demo</a> -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Handspeak?</h2>
+                <p>Advanced technology meeting human connection.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Translation</h3>
+                    <p>Our optimized Roboflow model detects gestures in milliseconds, converting signs to text immediately.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Interactive Learning</h3>
+                    <p>Switch to "Train Mode" to master the alphabet. The AI grades your accuracy and tracks your progress.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Privacy First</h3>
+                    <p>Video processing happens securely. We never store your video feed. Your privacy is our priority.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Start communicating in three simple steps.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Sign up in seconds to save your learning progress and customize settings.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3>Allow Camera</h3>
+                    <p>Grant permission to your webcam. The AI analyzes hand landmarks locally.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3>Start Signing</h3>
+                    <p>Hold your hand up. Watch as your gestures turn into text or feedback instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section (New) -->
+    <section id="team" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet the Creators</h2>
+                <p>The minds behind the magic.</p>
+            </div>
+            
+            <div class="grid-3">
+                <!-- Developer 1 -->
+                <div class="feature-card" style="text-align: center;">
+                    <div class="dev-avatar">RD</div>
+                    <h3>Raldin C. Disomimba</h3>
+                    <p class="fancy-title">Lead Developer</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Full-stack architecture and core logic implementation.</p>
+                </div>
+
+                <!-- Developer 2 -->
+                <div class="feature-card" style="text-align: center;">
+                    <div class="dev-avatar">ET</div>
+                    <h3>Erl Yves Tagaro</h3>
+                    <p class="fancy-title">Neural Architect & <br>Dataset Visionary</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">AI Model Training and Dataset Annotation Specialist.</p>
+                </div>
+
+                <!-- Developer 3 -->
+                <div class="feature-card" style="text-align: center;">
+                    <div class="dev-avatar">JT</div>
+                    <h3>Jazrelle Tan</h3>
+                    <p class="fancy-title">Documentation Virtuoso</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Technical documentation and project knowledge curation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy & Trust -->
+    <section id="privacy" class="section">
+        <div class="container">
+            <div class="feature-card" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h2>Commitment to Privacy</h2>
+                <p style="margin-top: 20px;">
+                    Handspeak is built on trust. We utilize client-side rendering where possible and secure processing pipelines. 
+                    No video data is ever saved to our servers. We only store your user profile and learning statistics 
+                    to improve your personal experience.
+                </p>
+                <div style="margin-top: 30px;">
+                    <a href="signup.html" class="btn btn-primary">Join the Community</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+                <span class="gradient-text">Handspeak</span>
+            </div>
+            <p>&copy; 2025 Handspeak Inc. All rights reserved.</p>
+            <div style="margin-top: 20px; font-size: 0.9rem;">
+                <a href="#" style="color: var(--text-muted); margin: 0 10px;">Terms</a>
+                <a href="#privacy" style="color: var(--text-muted); margin: 0 10px;">Privacy</a>
+                <a href="#" style="color: var(--text-muted); margin: 0 10px;">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll reveal effect
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.feature-card, .step-item').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

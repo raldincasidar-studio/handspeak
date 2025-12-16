@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handspeak Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.roboflow.com/0.2.26/roboflow.js"></script>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <div class="logo">👋 Handspeak</div>
+            <div class="nav-links">
+                <span id="userDisplay" style="color: var(--secondary); font-weight: 600;">Loading...</span>
+                <button onclick="logout()" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container app-wrapper">
+        <div class="dashboard-grid">
+            
+            <!-- Left Column: Camera Feed -->
+            <div class="main-column">
+                <div class="camera-box">
+                    <video id="video" playsinline autoplay muted></video>
+                    <canvas id="canvas"></canvas>
+                    
+                    <!-- Overlays -->
+                    <div id="loadingOverlay" style="display:none; position:absolute; inset:0; background:rgba(0,0,0,0.8); color:white; display:flex; justify-content:center; align-items:center; z-index:10; flex-direction:column;">
+                        <div style="font-size: 2rem; margin-bottom: 10px;">🤖</div>
+                        <span>Initializing AI Model...</span>
+                    </div>
+                    
+                    <div id="trainFeedback" style="display: none; position: absolute; inset: 0; justify-content: center; align-items: center; z-index: 5;">
+                        <div style="font-size: 6rem; filter: drop-shadow(0 0 20px var(--success));">✅</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 15px;">
+                    <select id="cameraSelect" class="select-modern">
+                        <option value="" disabled selected>Select Camera</option>
+                    </select>
+                    <button id="startBtn" class="btn btn-primary" style="width: 200px;">Start Camera</button>
+                </div>
+            </div>
+
+            <!-- Right Column: Controls & Output -->
+            <div class="control-panel">
+                
+                <!-- Mode Switcher -->
+                <div class="mode-toggle">
+                    <button id="modeTypeBtn" class="mode-btn active">⌨️ Type</button>
+                    <button id="modeTrainBtn" class="mode-btn">🎓 Learn</button>
+                </div>
+
+                <!-- TYPE UI -->
+                <div id="typeUI" style="display: block;">
+                    <div class="panel-header">
+                        <span class="status-text">Transcription</span>
+                        <button id="showChartBtn" class="btn-outline" style="padding: 4px 10px; font-size: 0.8rem;">Show Chart</button>
+                    </div>
+                    
+                    <div class="output-display">
+                        <span id="typedText"></span><span class="cursor">|</span>
+                    </div>
+                    <div id="statusIndicator" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; min-height: 20px;">Waiting for input...</div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                        <button id="spaceBtn" class="btn btn-outline" style="flex: 1;">Space</button>
+                        <button id="backspaceBtn" class="btn btn-outline" style="flex: 1;">⌫</button>
+                        <button id="clearBtn" class="btn btn-outline" style="border-color: var(--danger); color: var(--danger); flex: 1;">Clear</button>
+                    </div>
+                </div>
+
+                <!-- TRAIN UI -->
+                <div id="trainUI" style="display: none;">
+                    <div class="panel-header">
+                        <span class="status-text">Training Session</span>
+                        <span id="trainProgress" class="status-badge status-active">0/26 Mastered</span>
+                    </div>
+
+                    <div class="training-visual">
+                        <h2 id="targetLetter" class="target-letter">A</h2>
+                        <img id="targetImage" src="" alt="Hand Sign" style="height: 120px; width: 120px; object-fit: contain; margin: 0 auto; display: block;">
+                        
+                        <div class="rep-tracker">
+                            <div id="rep1" class="rep-bubble"></div>
+                            <div id="rep2" class="rep-bubble"></div>
+                            <div id="rep3" class="rep-bubble"></div>
+                        </div>
+                    </div>
+
+                    <p id="trainStatus" style="text-align: center; margin-top: 20px; color: var(--text-muted);">
+                        Mimic the sign above 3 times.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Modal -->
+    <div id="chartModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ASL Alphabet Reference</h3>
+                <button id="closeChartBtn" style="background:none; border:none; color:white; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="chartGrid" class="chart-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
